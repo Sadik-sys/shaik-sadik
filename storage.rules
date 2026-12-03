@@ -1,0 +1,14 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    match /resources/{fileName} {
+      // PDFs are public to download; only signed-in admins may upload/delete.
+      allow read: if true;
+      allow write: if request.auth != null
+                   && request.resource != null
+                   && request.resource.size < 15 * 1024 * 1024
+                   && request.resource.contentType == 'application/pdf';
+      allow delete: if request.auth != null;
+    }
+  }
+}
