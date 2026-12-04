@@ -1,3 +1,4 @@
+
 import { firebaseConfig, firebaseReady } from "./firebase-config.js";
 
 // Website profile links
@@ -25,6 +26,7 @@ const categoryFilter = document.getElementById("categoryFilter");
 const categoryChips = document.getElementById("categoryChips");
 const emptyState = document.getElementById("emptyState");
 const resourceCount = document.getElementById("resourceCount");
+const certificateGrid = document.getElementById("certificateGrid");
 
 let activeCategory = "all";
 let resources = sampleResources;
@@ -150,21 +152,21 @@ function makeCard(item) {
 
   const category = document.createElement("span");
   category.className = "card-category";
-  category.textContent = item.category;
+  category.textContent = item.category || "General";
 
   top.append(icon, category);
 
   const title = document.createElement("h3");
-  title.textContent = item.title;
+  title.textContent = item.title || "Untitled";
 
   const description = document.createElement("p");
-  description.textContent = item.description;
+  description.textContent = item.description || "";
 
   const bottom = document.createElement("div");
   bottom.className = "card-bottom";
 
   const type = document.createElement("span");
-  type.textContent = `${item.type} · ${item.date || "Free resource"}`;
+  type.textContent = `${item.type || "Resource"} · ${item.date || "Free resource"}`;
 
   const link = document.createElement("a");
 
@@ -265,23 +267,146 @@ if (year) {
   year.textContent = new Date().getFullYear();
 }
 
+// CERTIFICATE CARDS
+function makeCertificateCard(item) {
+  const article = document.createElement("article");
+  article.className = "certificate-card";
+
+  const imageWrap = document.createElement("div");
+  imageWrap.className = "certificate-image-wrap";
+
+  const image = document.createElement("img");
+  image.className = "certificate-image";
+  image.alt = `Certificate: ${item.name || "Achievement"}`;
+  image.loading = "lazy";
+
+  image.src = item.imageUrl;
+
+  image.addEventListener("error", () => {
+    imageWrap.innerHTML = "";
+    const fallback = document.createElement("p");
+    fallback.className = "certificate-empty";
+    fallback.textContent = "Certificate image unavailable.";
+    imageWrap.appendChild(fallback);
+  });
+
+  imageWrap.appendChild(image);
+
+  const info = document.createElement("div");
+  info.className = "certificate-info";
+
+  const title = document.createElement("h3");
+  title.textContent = item.name || "Certificate";
+
+  const organization = document.createElement("p");
+  organization.className = "certificate-organization";
+  organization.textContent = item.organization || "";
+
+  const date = document.createElement("p");
+  date.className = "certificate-date";
+
+  if (item.issueDate) {
+    const parsedDate = new Date(`${item.issueDate}T00:00:00`);
+    date.textContent = Number.isNaN(parsedDate.getTime())
+      ? item.issueDate
+      : `Issued: ${parsedDate.toLocaleDateString("en-IN", {
+          day: "numeric",
+          month: "short",
+          year: "numeric"
+        })}`;
+  } else {
+    date.textContent = "";
+  }
+
+  info.append(title, organization, date);
+
+  if (item.verifyUrl && isHttpsUrl(item.verifyUrl)) {
+    const verify = document.createElement("a");
+    verify.className = "certificate-verify";
+    verify.href = item.verifyUrl;
+    verify.target = "_blank";
+    verify.rel = "noopener noreferrer";
+    verify.textContent = "Verify Certificate ↗";
+    info.appendChild(verify);
+  }
+
+  article.append(imageWrap, info);
+
+  return article;
+}
+
+function isHttpsUrl(value) {
+  try {
+    return new URL(value).protocol === "https:";
+  } catch {
+    return false;
+  }
+}
+
+// LOAD CERTIFICATES FROM FIRESTORE
+function renderCertificateMessage(text) {
+  if (!certificateGrid) return;
+
+  certificateGrid.innerHTML = "";
+
+  const message = document.createElement("p");
+  message.className = "certificate-empty";
+  message.textContent = text;
+
+  certificateGrid.appendChild(message);
+}
+
+async function loadCertificates(db, dbSdk) {
+  if (!certificateGrid) return;
+
+  renderCertificateMessage("Loading certificates...");
+
+  try {
+    const snapshot = await dbSdk.getDocs(
+      dbSdk.query(
+        dbSdk.collection(db, "certificates"),
+        dbSdk.orderBy("createdAt", "desc")
+      )
+    );
+
+    certificateGrid.innerHTML = "";
+
+    const certificates = snapshot.docs
+      .map(record => record.data())
+      .filter(item => item.name && isHttpsUrl(item.imageUrl));
+
+    if (certificates.length === 0) {
+      renderCertificateMessage("Certificates and achievements will be displayed here soon.");
+      return;
+    }
+
+    certificates.forEach(item => {
+      certificateGrid.appendChild(makeCertificateCard(item));
+    });
+
+  } catch (error) {
+    console.error("Certificate loading error:", error);
+    renderCertificateMessage("Certificates are temporarily unavailable.");
+  }
+}
+
 // INITIALIZE WEBSITE
 setupProfileLinks();
 setupCategories();
 renderResources();
 setupTypingAnimation();
 
-// FIREBASE RESOURCES
+// FIREBASE DATA
 if (firebaseReady) {
-  import("https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js")
-    .then(async appSdk => {
-      const dbSdk = await import(
-        "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js"
-      );
-
+  Promise.all([
+    import("https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js"),
+    import("https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js")
+  ])
+    .then(async ([appSdk, dbSdk]) => {
       const app = appSdk.initializeApp(firebaseConfig);
       const db = dbSdk.getFirestore(app);
 
+      // Load resources
       try {
         const snapshot = await dbSdk.getDocs(
           dbSdk.collection(db, "resources")
@@ -308,8 +433,14 @@ if (firebaseReady) {
           error
         );
       }
+
+      // Load certificates
+      await loadCertificates(db, dbSdk);
     })
     .catch(error => {
       console.error("Firebase loading error:", error);
+      renderCertificateMessage("Could not connect to the certificate collection.");
     });
+} else {
+  renderCertificateMessage("Certificates will appear here once Firebase is configured.");
 }
