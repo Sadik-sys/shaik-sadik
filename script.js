@@ -1,4 +1,3 @@
-
 import { firebaseConfig, firebaseReady } from "./firebase-config.js";
 
 // Website profile links
@@ -29,6 +28,57 @@ const resourceCount = document.getElementById("resourceCount");
 
 let activeCategory = "all";
 let resources = sampleResources;
+
+// ANIMATED INTRODUCTION
+function setupTypingAnimation() {
+  const typingText = document.getElementById("typingText");
+
+  if (!typingText) return;
+
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    typingText.textContent = "Student";
+    return;
+  }
+
+  const words = [
+    "Student",
+    "Web Developer",
+    "Freelancer",
+    "Technology Enthusiast"
+  ];
+
+  let wordIndex = 0;
+  let charIndex = 0;
+  let deleting = false;
+
+  function typeEffect() {
+    const currentWord = words[wordIndex];
+
+    typingText.textContent = currentWord.substring(0, charIndex);
+
+    if (!deleting) {
+      charIndex++;
+
+      if (charIndex > currentWord.length) {
+        deleting = true;
+        setTimeout(typeEffect, 1200);
+        return;
+      }
+    } else {
+      charIndex--;
+
+      if (charIndex < 0) {
+        deleting = false;
+        charIndex = 0;
+        wordIndex = (wordIndex + 1) % words.length;
+      }
+    }
+
+    setTimeout(typeEffect, deleting ? 50 : 100);
+  }
+
+  typeEffect();
+}
 
 // FIXED: Safely set profile links only when they exist
 function setupProfileLinks() {
@@ -219,6 +269,7 @@ if (year) {
 setupProfileLinks();
 setupCategories();
 renderResources();
+setupTypingAnimation();
 
 // Firebase resources
 if (firebaseReady) {
