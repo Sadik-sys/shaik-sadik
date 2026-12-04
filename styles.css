@@ -978,3 +978,157 @@ body[data-theme="light"] .footer-brand { color: #20263a; }
     letter-spacing: -1px;
   }
 }
+/* =================================
+   LUXURY BLACK & GOLD THEME
+================================= */
+
+:root {
+  --gold: #d4af6a;
+  --gold-light: #f0d9a5;
+  --gold-dark: #9e793e;
+  --black: #080808;
+  --dark-card: #151515;
+  --dark-border: rgba(212, 175, 106, 0.22);
+  --white: #f5f1e8;
+  --muted: #aaa49a;
+}
+
+body {
+  background: var(--black);
+  color: var(--white);
+}
+
+header,
+nav {
+  background: rgba(8, 8, 8, 0.94);
+  border-color: var(--dark-border);
+}
+
+h1, h2, h3 {
+  color: var(--white);
+}
+
+.hero-name,
+#typingText {
+  color: var(--gold);
+  background: none;
+  -webkit-text-fill-color: var(--gold);
+}
+
+.animated-hero,
+.profile-card,
+.resource-card {
+  background: linear-gradient(145deg, #191919, #0d0d0d);
+  border: 1px solid var(--dark-border);
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.35);
+}
+
+a {
+  color: var(--gold);
+}
+
+button,
+.chip.active {
+  background: var(--gold);
+  color: #080808;
+  border-color: var(--gold);
+}
+
+button:hover,
+.resource-card:hover {
+  border-color: var(--gold-light);
+}
+
+input,
+select {
+  background: #151515;
+  color: var(--white);
+  border-color: var(--dark-border);
+}
+
+p {
+  color: var(--muted);
+}
+
+.typing-cursor {
+  color: var(--gold);
+}
+/* LUXURY RESOURCE CARDS */
+
+.resource-card {
+  border-radius: 16px;
+  padding: 24px;
+  transition: transform 0.3s ease, border-color 0.3s ease,
+              box-shadow 0.3s ease;
+}
+
+.resource-card:hover {
+  transform: translateY(-7px);
+  border-color: var(--gold);
+  box-shadow: 0 12px 35px rgba(212, 175, 106, 0.12);
+}
+
+.card-category {
+  color: var(--gold);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.file-icon {
+  color: var(--gold);
+}
+
+.card-bottom a {
+  color: var(--gold-light);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.card-bottom a:hover {
+  color: white;
+}
+
+.resource-card h3 {
+  margin-top: 18px;
+  margin-bottom: 10px;
+}
+/* LUXURY NAVIGATION */
+
+header a,
+nav a {
+  color: #e8e1d4;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+header a:hover,
+nav a:hover {
+  color: #d4af6a;
+}
+
+/* GOLD BUTTONS */
+
+button,
+.profile-links a {
+  background: linear-gradient(135deg, #f0d9a5, #b58b4c);
+  color: #080808;
+  border: 1px solid #d4af6a;
+  border-radius: 8px;
+  padding: 11px 20px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+button:hover,
+.profile-links a:hover {
+  background: #f5e5bd;
+  transform: translateY(-2px);
+  box-shadow: 0 5px 18px rgba(212, 175, 106, 0.2);
+}
+
+/* GOLD SECTION ACCENTS */
+
+section h2 {
+  text-decoration-color: #d4af6a;
+  text-underline-offset: 8px;
+}
