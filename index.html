@@ -4,10 +4,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Explore free digital resources, guides, notes and useful downloads from Shaik Sadik." />
-  <meta name="theme-color" content="#10101b" />
+  <meta name="description" content="Explore free digital resources, guides, notes, certificates and achievements from Shaik Sadik." />
+  <meta name="theme-color" content="#080808" />
 
-  <title>Shaik Sadik | Free Resources</title>
+  <title>Shaik Sadik | Portfolio & Resources</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -15,6 +15,106 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="styles.css" />
+
+  <!-- CERTIFICATE SECTION STYLES -->
+  <style>
+    .certifications-section {
+      margin: 100px 0;
+      scroll-margin-top: 40px;
+    }
+
+    .certifications-section .section-heading {
+      margin-bottom: 35px;
+    }
+
+    .certifications-section .section-heading h2 {
+      margin: 10px 0;
+      color: #f5f1e8;
+      font-family: 'Manrope', sans-serif;
+      font-size: clamp(28px, 4vw, 42px);
+    }
+
+    .certifications-section .section-heading > p:last-child {
+      color: #aaa49a;
+    }
+
+    .certificate-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 24px;
+    }
+
+    .certificate-card {
+      overflow: hidden;
+      background: linear-gradient(145deg, #191919, #0d0d0d);
+      border: 1px solid rgba(212, 175, 106, 0.25);
+      border-radius: 16px;
+      transition: transform .3s ease, border-color .3s ease;
+    }
+
+    .certificate-card:hover {
+      transform: translateY(-6px);
+      border-color: #d4af6a;
+    }
+
+    .certificate-image {
+      width: 100%;
+      height: 210px;
+      object-fit: contain;
+      display: block;
+      background: #101010;
+      padding: 10px;
+    }
+
+    .certificate-content {
+      padding: 20px;
+    }
+
+    .certificate-content h3 {
+      color: #f5f1e8;
+      font-size: 18px;
+      margin: 0 0 10px;
+    }
+
+    .certificate-content p {
+      color: #aaa49a;
+      font-size: 14px;
+      margin: 7px 0;
+    }
+
+    .certificate-verify {
+      display: inline-block;
+      margin-top: 14px;
+      color: #f0d9a5;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    .certificate-verify:hover {
+      color: #fff;
+    }
+
+    .certificate-empty {
+      grid-column: 1 / -1;
+      padding: 30px;
+      text-align: center;
+      color: #aaa49a;
+      background: #151515;
+      border: 1px solid rgba(212, 175, 106, 0.2);
+      border-radius: 14px;
+    }
+
+    @media (max-width: 600px) {
+      .certifications-section {
+        margin: 65px 0;
+      }
+
+      .certificate-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
 </head>
 
 <body>
@@ -30,6 +130,7 @@
 
       <nav class="top-nav" aria-label="Main navigation">
         <a href="#resources">Resources</a>
+        <a href="#certifications">Certificates</a>
         <a href="#about">About</a>
         <a href="#connect">Connect</a>
       </nav>
@@ -166,6 +267,36 @@
           <button class="text-button" id="clearFilters">
             Clear filters ↗
           </button>
+
+        </div>
+
+      </section>
+
+      <!-- CERTIFICATIONS & ACHIEVEMENTS -->
+      <section class="certifications-section" id="certifications">
+
+        <div class="section-heading">
+
+          <p class="eyebrow">MY ACHIEVEMENTS</p>
+
+          <h2>
+            Certifications & Achievements<span class="accent-dot">.</span>
+          </h2>
+
+          <p>
+            Certificates and achievements from my learning journey.
+          </p>
+
+        </div>
+
+        <div
+          class="certificate-grid"
+          id="certificateGrid"
+          aria-live="polite">
+
+          <p class="certificate-empty">
+            Loading certificates...
+          </p>
 
         </div>
 
