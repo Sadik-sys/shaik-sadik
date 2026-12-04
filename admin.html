@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -12,24 +13,33 @@
     .admin-wrap{max-width:850px;margin:55px auto 90px;width:calc(100% - 36px)}
     .admin-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:25px}
     .admin-head h1{font-size:34px;margin:0}
-    .admin-panel{background:#fff;border:1px solid var(--line);border-radius:14px;padding:25px;margin-bottom:18px;box-shadow:var(--shadow)}
-    .admin-panel h2{font:800 18px Manrope;margin:0 0 18px}
+    .admin-panel{background:#151515;border:1px solid rgba(212,175,106,.22);border-radius:14px;padding:25px;margin-bottom:18px;box-shadow:0 12px 35px rgba(0,0,0,.25)}
+    .admin-panel h2{font:800 18px Manrope;margin:0 0 18px;color:#f5f1e8}
     .admin-form{display:grid;grid-template-columns:1fr 1fr;gap:13px}
-    .admin-form label{display:grid;gap:7px;color:#686d62;font-size:11px;font-weight:700}
-    .admin-form input,.admin-form select,.admin-form textarea{width:100%;padding:12px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);font:12px "DM Sans",sans-serif}
+    .admin-form label{display:grid;gap:7px;color:#d4af6a;font-size:12px;font-weight:700}
+    .admin-form input,.admin-form select,.admin-form textarea{width:100%;padding:12px;border:1px solid rgba(212,175,106,.25);border-radius:8px;background:#101010;color:#f5f1e8;font:13px "DM Sans",sans-serif}
     .admin-form textarea{min-height:85px;resize:vertical}
     .wide{grid-column:1/-1}
-    .admin-btn{border:0;border-radius:8px;background:var(--ink);color:#fff;padding:12px 17px;font-size:12px;font-weight:700;cursor:pointer}
-    .admin-btn.secondary{background:#edf3e7;color:#344b25}
-    .admin-btn.danger{background:#fff0ed;color:#a13f31}
+    .admin-btn{border:1px solid #d4af6a;border-radius:8px;background:linear-gradient(135deg,#f0d9a5,#b58b4c);color:#080808;padding:12px 17px;font-size:12px;font-weight:700;cursor:pointer}
+    .admin-btn.secondary{background:#24211b;color:#f0d9a5}
+    .admin-btn.danger{background:#30201d;color:#ffb6a8;border-color:#75463c}
+    .admin-btn:disabled{opacity:.55;cursor:not-allowed}
     .admin-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}
     .admin-list{display:grid;gap:9px}
-    .admin-item{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px;border:1px solid var(--line);border-radius:9px}
-    .admin-item strong{font-size:12px}.admin-item small{display:block;color:var(--muted);font-size:10px;margin-top:4px}
-    .notice{padding:12px 14px;border-radius:8px;background:#f1f5eb;color:#526b3b;font-size:11px;line-height:1.6;margin-bottom:15px}
-    .notice.warn{background:#fff6e6;color:#825d20}
+    .admin-item{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px;border:1px solid rgba(212,175,106,.2);border-radius:9px}
+    .admin-item strong{font-size:13px;color:#f5f1e8}
+    .admin-item small{display:block;color:#aaa49a;font-size:11px;margin-top:4px}
+    .notice{padding:12px 14px;border-radius:8px;background:#24211b;color:#f0d9a5;font-size:12px;line-height:1.6;margin-bottom:15px}
+    .notice.warn{background:#30251a;color:#f0d9a5}
+    .section-note{color:#aaa49a;font-size:12px;line-height:1.6;margin:0 0 18px}
     #dashboard[hidden],#loginPanel[hidden]{display:none}
-    @media(max-width:600px){.admin-form{grid-template-columns:1fr}.wide{grid-column:auto}.admin-head{align-items:flex-start;gap:15px;flex-direction:column}.admin-panel{padding:18px}.admin-item{align-items:flex-start;flex-direction:column}}
+    @media(max-width:600px){
+      .admin-form{grid-template-columns:1fr}
+      .wide{grid-column:auto}
+      .admin-head{align-items:flex-start;gap:15px;flex-direction:column}
+      .admin-panel{padding:18px}
+      .admin-item{align-items:flex-start;flex-direction:column}
+    }
   </style>
 </head>
 <body>
@@ -39,52 +49,118 @@
       <a class="top-cta" href="index.html">View website ↗</a>
     </header>
   </div>
+
   <main class="admin-wrap">
     <div class="admin-head">
-      <div><p class="eyebrow">PRIVATE AREA</p><h1>Admin dashboard</h1></div>
-      <span class="profile-subtitle">Manage your resource library</span>
+      <div>
+        <p class="eyebrow">PRIVATE AREA</p>
+        <h1>Admin dashboard</h1>
+      </div>
+      <span class="profile-subtitle">Manage your website content</span>
     </div>
 
     <section class="admin-panel" id="loginPanel">
       <h2>Admin sign in</h2>
-      <div class="notice warn" id="setupNotice">Connect your Firebase project first. Follow the setup steps in README.md. Do not publish this dashboard until authentication and security rules are configured.</div>
+      <div class="notice warn" id="setupNotice">
+        Sign in with your administrator account. Keep your login details private.
+      </div>
       <form id="loginForm" class="admin-form">
-        <label class="wide">Email address<input id="loginEmail" type="email" autocomplete="username" required placeholder="Your admin email"></label>
-        <label class="wide">Password<input id="loginPassword" type="password" autocomplete="current-password" required placeholder="Your password"></label>
-        <div class="wide"><button class="admin-btn" type="submit">Sign in securely</button></div>
+        <label class="wide">Email address
+          <input id="loginEmail" type="email" autocomplete="username" required placeholder="Your admin email">
+        </label>
+        <label class="wide">Password
+          <input id="loginPassword" type="password" autocomplete="current-password" required placeholder="Your password">
+        </label>
+        <div class="wide">
+          <button class="admin-btn" type="submit">Sign in securely</button>
+        </div>
       </form>
       <p id="loginMessage" class="profile-subtitle" role="status" style="margin-top:14px"></p>
     </section>
 
     <section id="dashboard" hidden>
+
+      <!-- RESOURCES -->
       <div class="admin-panel">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
           <h2 style="margin:0">Your resources</h2>
           <button class="admin-btn secondary" id="logoutBtn" type="button">Sign out</button>
         </div>
-        <p class="profile-subtitle" style="margin:12px 0 18px">Add a guide, update its details, or remove an old resource.</p>
+        <p class="section-note">Manage your study materials, guides and useful links.</p>
         <div class="admin-list" id="adminResourceList"></div>
       </div>
 
       <div class="admin-panel">
         <h2 id="formHeading">Add a new resource</h2>
         <form id="resourceForm" class="admin-form">
-          <label>Resource title<input id="resourceTitle" maxlength="90" required placeholder="Example: Beginner's Guide"></label>
-          <label>Category<input id="resourceCategory" maxlength="35" required placeholder="Guides, Education, Tools..."></label>
-          <label class="wide">Description<textarea id="resourceDescription" maxlength="240" required placeholder="Explain what visitors will get from this resource."></textarea></label>
-          <label>Resource type<select id="resourceType"><option value="PDF">PDF download</option><option value="LINK">External link</option></select></label>
-          <label id="fileLabel">PDF file<input id="resourceFile" type="file" accept="application/pdf"></label>
-          <label id="urlLabel" hidden>External URL<input id="resourceUrl" type="url" placeholder="https://example.com"></label>
-          <div class="wide"><small class="profile-subtitle" id="fileHelp">PDF files only. Maximum size: 15 MB. Leave empty when editing to keep the existing PDF.</small></div>
+          <label>Resource title
+            <input id="resourceTitle" maxlength="90" required placeholder="Example: Beginner's Guide">
+          </label>
+          <label>Category
+            <input id="resourceCategory" maxlength="35" required placeholder="Guides, Education, Tools...">
+          </label>
+          <label class="wide">Description
+            <textarea id="resourceDescription" maxlength="240" required placeholder="Explain what visitors will get from this resource."></textarea>
+          </label>
+          <label>Resource type
+            <select id="resourceType">
+              <option value="PDF">PDF download link</option>
+              <option value="LINK">External link</option>
+            </select>
+          </label>
+          <label class="wide">Resource URL
+            <input id="resourceUrl" type="url" required placeholder="https://example.com/your-file.pdf">
+          </label>
+          <div class="wide">
+            <small class="section-note">Paste a public HTTPS link. For PDFs, use a direct PDF link. This dashboard does not upload files to Firebase Storage.</small>
+          </div>
           <div class="wide admin-actions">
             <button class="admin-btn" type="submit" id="saveResourceBtn">Save resource</button>
             <button class="admin-btn secondary" type="button" id="cancelEditBtn" hidden>Cancel edit</button>
           </div>
         </form>
-        <p id="adminMessage" class="profile-subtitle" role="status" style="margin:14px 0 0"></p>
+        <p id="adminMessage" class="section-note" role="status" style="margin:14px 0 0"></p>
       </div>
+
+      <!-- CERTIFICATIONS -->
+      <div class="admin-panel">
+        <h2>Certifications & Achievements</h2>
+        <p class="section-note">Add certificates that you want to display on your public website.</p>
+        <div class="admin-list" id="adminCertificateList"></div>
+      </div>
+
+      <div class="admin-panel">
+        <h2 id="certificateFormHeading">Add a certificate</h2>
+        <form id="certificateForm" class="admin-form">
+          <label class="wide">Certificate name
+            <input id="certificateName" maxlength="120" required placeholder="Example: Web Development">
+          </label>
+          <label>Issuing organization
+            <input id="certificateOrganization" maxlength="100" required placeholder="Example: Google">
+          </label>
+          <label>Issue date
+            <input id="certificateDate" type="date" required>
+          </label>
+          <label class="wide">Certificate image URL
+            <input id="certificateImage" type="url" required placeholder="https://example.com/certificate.jpg">
+          </label>
+          <label class="wide">Verification URL (optional)
+            <input id="certificateVerify" type="url" placeholder="https://example.com/verify">
+          </label>
+          <div class="wide">
+            <small class="section-note">Use a publicly accessible HTTPS image URL. Do not paste private account links.</small>
+          </div>
+          <div class="wide admin-actions">
+            <button class="admin-btn" type="submit" id="saveCertificateBtn">Save certificate</button>
+            <button class="admin-btn secondary" type="button" id="cancelCertificateEditBtn" hidden>Cancel edit</button>
+          </div>
+        </form>
+        <p id="certificateMessage" class="section-note" role="status" style="margin:14px 0 0"></p>
+      </div>
+
     </section>
   </main>
+
   <script type="module" src="admin.js"></script>
 </body>
 </html>
