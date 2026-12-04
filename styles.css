@@ -899,3 +899,82 @@ body[data-theme="light"] .footer-brand { color: #20263a; }
     opacity: 0;
   }
 }
+
+/* =================================
+   ANIMATED INTRODUCTION
+   SHAIk SADIK WEBSITE
+================================= */
+
+.animated-hero {
+  position: relative;
+  overflow: hidden;
+  animation: heroEntrance 1s ease both;
+}
+
+.hero-text {
+  min-width: 0;
+}
+
+.hero-name {
+  background: linear-gradient(
+    90deg,
+    #a78bfa,
+    #ec4899,
+    #60a5fa,
+    #a78bfa
+  );
+  background-size: 250% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: nameGradient 4s linear infinite;
+}
+
+#typingText {
+  color: #a99fff;
+  font-weight: 700;
+  display: inline-block;
+}
+
+.typing-cursor {
+  display: inline-block;
+  color: #42d7ff;
+  font-weight: 700;
+  animation: cursorBlink 0.7s steps(2) infinite;
+}
+
+@keyframes heroEntrance {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes nameGradient {
+  to {
+    background-position: 250% center;
+  }
+}
+
+@keyframes cursorBlink {
+  50% {
+    opacity: 0;
+  }
+}
+
+@media (max-width: 600px) {
+  .animated-hero .profile-main {
+    align-items: center;
+    gap: 15px;
+  }
+
+  .hero-text h1 {
+    font-size: 25px;
+    letter-spacing: -1px;
+  }
+}
