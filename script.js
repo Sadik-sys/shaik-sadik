@@ -80,7 +80,7 @@ function setupTypingAnimation() {
   typeEffect();
 }
 
-// FIXED: Safely set profile links only when they exist
+// PROFILE LINKS
 function setupProfileLinks() {
   const instagram = document.getElementById("instagramLink");
   const youtube = document.getElementById("youtubeLink");
@@ -93,7 +93,7 @@ function setupProfileLinks() {
   if (email) email.href = `mailto:${siteSettings.email}`;
 }
 
-// Categories
+// CATEGORIES
 function setupCategories() {
   if (!categoryFilter) return;
 
@@ -136,7 +136,7 @@ function renderChips(categories) {
   });
 }
 
-// Resource cards
+// RESOURCE CARDS
 function makeCard(item) {
   const article = document.createElement("article");
   article.className = "resource-card";
@@ -187,7 +187,7 @@ function makeCard(item) {
   return article;
 }
 
-// Display resources
+// DISPLAY RESOURCES
 function renderResources() {
   if (!grid || !searchInput || !emptyState || !resourceCount) return;
 
@@ -215,12 +215,12 @@ function renderResources() {
   resourceCount.textContent = String(filtered.length).padStart(2, "0");
 }
 
-// Search
+// SEARCH
 if (searchInput) {
   searchInput.addEventListener("input", renderResources);
 }
 
-// Category dropdown
+// CATEGORY DROPDOWN
 if (categoryFilter) {
   categoryFilter.addEventListener("change", () => {
     activeCategory = categoryFilter.value;
@@ -230,7 +230,7 @@ if (categoryFilter) {
   });
 }
 
-// Clear filters
+// CLEAR FILTERS
 const clearFilters = document.getElementById("clearFilters");
 
 if (clearFilters) {
@@ -245,7 +245,7 @@ if (clearFilters) {
   });
 }
 
-// Search keyboard shortcut
+// SEARCH KEYBOARD SHORTCUT
 document.addEventListener("keydown", event => {
   if (
     event.key === "/" &&
@@ -258,20 +258,20 @@ document.addEventListener("keydown", event => {
   }
 });
 
-// Current year
+// CURRENT YEAR
 const year = document.getElementById("year");
 
 if (year) {
   year.textContent = new Date().getFullYear();
 }
 
-// Initialize website
+// INITIALIZE WEBSITE
 setupProfileLinks();
 setupCategories();
 renderResources();
 setupTypingAnimation();
 
-// Firebase resources
+// FIREBASE RESOURCES
 if (firebaseReady) {
   import("https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js")
     .then(async appSdk => {
@@ -312,31 +312,4 @@ if (firebaseReady) {
     .catch(error => {
       console.error("Firebase loading error:", error);
     });
-}
-
-// FLOATING HEART ANIMATION
-const heartSymbols = ["♥", "♡", "💜", "💗"];
-
-function createFloatingHeart() {
-  const heart = document.createElement("span");
-
-  heart.className = "floating-heart";
-
-  heart.textContent =
-    heartSymbols[Math.floor(Math.random() * heartSymbols.length)];
-
-  heart.style.left = Math.random() * 100 + "vw";
-  heart.style.fontSize = (14 + Math.random() * 16) + "px";
-  heart.style.animationDuration = (6 + Math.random() * 4) + "s";
-
-  document.body.appendChild(heart);
-
-  setTimeout(() => {
-    heart.remove();
-  }, 10000);
-}
-
-// Start floating hearts
-if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-  setInterval(createFloatingHeart, 900);
 }
